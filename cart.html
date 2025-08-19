@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meey16 - Shopping Cart</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div>
+    <a href="index.html">
+  <img src="logo.jpg" alt="Meey16 Logo" width="120">
+</a>
+  </div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="men.html">Men</a>
+    <a href="women.html">Women</a>
+    <a href="kids.html">Kids</a>
+    <a href="cart.html">🛒 Cart</a>
+  </nav>
+</header>
+
+<div class="cart-page">
+  <h2>Your Shopping Cart</h2>
+  <div id="cartItems"></div>
+  <div class="cart-total" id="cartTotal"></div>
+  <a id="checkoutBtn" class="checkout-btn" href="#">Checkout via WhatsApp</a>
+</div>
+
+<footer>
+  <p>© 2025 Meey16. All Rights Reserved.</p>
+</footer>
+
+<script>
+  function loadCart() {
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    let cartItemsDiv = document.getElementById("cartItems");
+    let cartTotalDiv = document.getElementById("cartTotal");
+    let checkoutBtn = document.getElementById("checkoutBtn");
+
+    if (cart.length === 0) {
+      cartItemsDiv.innerHTML = "<p>Your cart is empty.</p>";
+      cartTotalDiv.innerHTML = "";
+      checkoutBtn.style.display = "none";
+      return;
+    }
+
+    let total = 0;
+    let cartHTML = "";
+    cart.forEach((item, index) => {
+      total += item.price;
+      cartHTML += `
+        <div class="cart-item">
+          <span>${item.name}</span>
+          <span>KES ${item.price.toLocaleString()}</span>
+        </div>
+      `;
+    });
+
+    cartItemsDiv.innerHTML = cartHTML;
+    cartTotalDiv.innerHTML = "Total: KES " + total.toLocaleString();
+
+    // Create WhatsApp message
+    let message = "Hello, I'm interested in the following items:\n\n";
+    cart.forEach(item => {
+      message += - ${item.name}: KES ${item.price}\n;
+    });
+    message += \nTotal: KES ${total};
+    checkoutBtn.href = "https://wa.me/254720987855?text=" + encodeURIComponent(message);
+  }
+
+  loadCart();
+</script>
+
+</body>
+</html>
